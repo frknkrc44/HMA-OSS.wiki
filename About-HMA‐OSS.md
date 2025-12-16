@@ -1,0 +1,71 @@
+## Why HMA-OSS?
+
+The original Hide My Applist project [has become closed source](https://github.com/Dr-TSNG/Hide-My-Applist?tab=readme-ov-file#copyright-notice) and their latest code didn't contain some of the latest changes, so I created this fork [from the last open-source commit](https://github.com/Dr-TSNG/Hide-My-Applist/commit/cf85249fa80c50b89ae99fe1a77f0a5dfc5b695a) to continue it as open-source again. But since I added more than app list hiding, I decided to rename **Applist** as **Ass** and the final name is **Hide My Ass - Open Source Software**. I also designed a new logo to validate it, **an anime girl hides her ass behind wall**. (I hope HideMyAss guys will not sue me :pray:)
+
+## What is differences between Hide My Applist and HMA-OSS?
+
+* Open source with AGPL-3.0 license
+* [Activity launch protection](#activity-launch-protection) instead of aggressive intent filter
+* [Installation source spoofing](#installation-source-spoofing) for both user and system apps (replaces BetterKnownInstalled)
+* [Application presets](#application-presets)
+* [Settings presets](#settings-presets)
+* Settings templates (more flexible than what SettingsFirewall does, also allows you to override the settings presets)
+* [Propless appdata and vold appdata isolation with exclude system apps option](#propless-isolation)
+* [Ignore hiding an app from Google Play services automatically if it is risky to hide](#risky-package-protection) (fixes crash issues etc.)
+* Experimental [Restrict Zygote permissions](#restrict-zygote-permissions) option
+* Extra opposite app list option to add:
+  - More visible apps in blacklist mode
+  - More invisible apps in whitelist mode
+* Redesigned home screen and some other screens
+
+### Activity launch protection
+
+Some of detector apps (eg. Disclosure, Native Detector, ...) using component names and tries to launch activities to find your hidden app list. The "Activity launch protection" simply blocks this access for target apps and tries to keep your app list undetected. This protection is enabled as default, but you can disable it globally or invert the global selection for per-app.
+
+#### How the invert toggle works?
+
+- If you enabled protection globally, that toggle will disable protection for target app.
+- If you disabled protection globally, that toggle will enable protection for target app.
+
+### Installation source spoofing
+
+It is a method to remove the market detection, but this method will not damage your packages.xml and only applied to the target app. This option also allows you to remove UNKNOWN_INSTALLED status.
+
+### Application presets
+
+Did you tired from prepare templates then apply them for apps? There's a solution called as "presets"! This option works like a semi-automatically updated blacklist template. There's a few categories for now:
+
+- Custom ROM apps (LineageOS, EvolutionX, AOSPA,... system apps)
+- Detector apps
+- Rooted apps/root managers (kernel managers, root managers and possibly rooted apps)
+- Shizuku/Dhizuku apps (Shizuku, Dhizuku, and Shizuku/Dhizuku dependent apps)
+- Suspicious apps (file managers (including rooted ones), possibly non-rooted but can be suspicious apps)
+- LSPosed/Xposed modules (automatically updated LSPosed/Xposed module list)
+
+### Settings presets
+
+Did you tired from install bunch of modules to hide some settings and configure them for different apps separately? The "settings presets" are a solution for you! There's a few categories for now:
+
+- Accessibility (hide all accessibility related settings, hide enabled accessibility apps)
+- Developer options (developer options, adb - you'll need to hide props manually since HMA-OSS cannot do it)
+- Input method (configurable over settings templates - defaults to Gboard)
+
+### Propless isolation
+
+This option is developed to improve Android's isolation techniques. You can only force-enable them for now. Also "Exclude system apps" for "Vold app data isolation" is recommended to avoid bootloop or long boot time.
+
+### Risky package protection
+
+If any app connects to Play services by using any method and you hide them from Play services, that app can crash or become useless. A patch is added to avoid that issue. The scan process works at boot time and package updates.
+
+### Restrict Zygote permissions
+
+If any app abuses some of unnecessary permission to hunt your root access, here is a solution! It basically removes some of granted permissions before the app launched. There's descriptions for permission types from AOSP documentation:
+* **SDCARD_RW_GID**: Defines the GID for the group that allows write access to the internal media storage. (sdcardfs indicator)
+* **MEDIA_RW_GID**: Defines the GID for the group that allows write access to the internal media storage. (fuse indicator)
+* **PACKAGE_INFO_GID**: Access to installed package details. (looks like none of apps using it but still added as a solution)
+* **EXTERNAL_STORAGE_GID**: GID that gives access to USB OTG (unreliable) volumes on /mnt/media_rw/`<volume>`
+* **EXT_DATA_RW_GID**: GID that gives write access to app-private data directories on external storage (used on devices without sdcardfs only).
+* **EXT_OBB_RW_GID**: GID that gives write access to app-private OBB directories on external storage (used on devices without sdcardfs only).
+* **INET_GID**: GID that corresponds to the INTERNET permission. Must match the value of AID_INET. **(can cause crashes, use carefully)**
+* **SHARED_USER_GID**: Defines the gid shared by all applications running under the same profile. **(blocks all /sdcard access)**
