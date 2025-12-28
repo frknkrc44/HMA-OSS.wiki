@@ -17,6 +17,7 @@ The original Hide My Applist project [has become closed source](https://github.c
   - More visible apps in blacklist mode
   - More invisible apps in whitelist mode
 * Redesigned home screen and some other screens
+* Bulk config wizard (apply a config to more than one apps)
 
 ### Activity launch protection
 
@@ -69,3 +70,7 @@ If any app abuses some of unnecessary permission to hunt your root access, here 
 * **EXT_OBB_RW_GID**: GID that gives write access to app-private OBB directories on external storage (used on devices without sdcardfs only).
 * **INET_GID**: GID that corresponds to the INTERNET permission. Must match the value of AID_INET. **(can cause crashes, use carefully)**
 * **SHARED_USER_GID**: Defines the gid shared by all applications running under the same profile. **(blocks all /sdcard access)**
+
+### Bulk config wizard
+
+Did you tired from applying same configurations to different apps one-by-one? This option aims to make this process more easy. You just select apps, edit a configuration then press the "Apply" button :) It will be applied for more than one apps at the same time!
