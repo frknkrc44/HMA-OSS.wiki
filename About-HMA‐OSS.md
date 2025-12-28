@@ -17,7 +17,7 @@ The original Hide My Applist project [has become closed source](https://github.c
   - More visible apps in blacklist mode
   - More invisible apps in whitelist mode
 * Redesigned home screen and some other screens
-* Bulk config wizard (apply a config to more than one apps)
+* [Bulk config wizard](#bulk-config-wizard) (apply a config to more than one apps)
 
 ### Activity launch protection
 
