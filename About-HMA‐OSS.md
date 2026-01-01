@@ -48,12 +48,14 @@ Did you tired from prepare templates then apply them for apps? There's a solutio
 Did you tired from install bunch of modules to hide some settings and configure them for different apps separately? The "settings presets" are a solution for you! There's a few categories for now:
 
 - Accessibility (hide all accessibility related settings, hide enabled accessibility apps)
-- Developer options (developer options, adb - you'll need to hide props manually since HMA-OSS cannot do it)
+- Developer options (developer options, adb - you'll need to hide props manually because [HMA-OSS cannot do it](#additional-notes))
 - Input method (configurable over settings templates - defaults to Gboard)
 
 ### Propless isolation
 
 This option is developed to improve Android's isolation techniques. You can only force-enable them for now. Also "Exclude system apps" for "Vold app data isolation" is recommended to avoid bootloop or long boot time.
+
+Note that switches in the settings screen not indicates to the system's default values but forcefully enabling the isolation. You'll see "Overwritten" instead of "Enabled" if you enable switches. Also this option is reported as not working on Samsung stock ROMs due to Samsung developers' pointless source code edits. You can still use the property values to enable in these ROMs manually.
 
 ### Risky package protection
 
@@ -74,3 +76,9 @@ If any app abuses some of unnecessary permission to hunt your root access, here 
 ### Bulk config wizard
 
 Did you tired from applying same configurations to different apps one-by-one? This option aims to make this process more easy. You just select apps, edit a configuration then press the "Apply" button :) It will be applied for more than one apps at the same time!
+
+## Additional notes
+
+- **This module cannot spoof props**, because:
+  - It comes from `libc`, not from a shared service. [(source code)](https://github.com/aosp-mirror/platform_bionic/blob/main/libc/system_properties/system_properties.cpp)
+  - HMA-OSS cannot hook apps to prevent them for property read attempts due to system framework only hook, and hooking over apps causing detection points because of modified memory space so it is not even an ideal solution.
