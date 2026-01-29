@@ -79,6 +79,7 @@ Did you tired from applying same configurations to different apps one-by-one? Th
 
 ## Additional notes
 
+- **This module cannot work with LSPatch**, because this module works over System framework hooks and it is not possible to do without root access.
 - **This module cannot spoof props**, because:
   - It comes from `libc`, not from a shared service. [(source code)](https://github.com/aosp-mirror/platform_bionic/blob/main/libc/system_properties/system_properties.cpp)
   - HMA-OSS cannot hook apps to prevent them for property read attempts due to system framework only hook, and hooking over apps causing detection points because of modified memory space so it is not even an ideal solution.
