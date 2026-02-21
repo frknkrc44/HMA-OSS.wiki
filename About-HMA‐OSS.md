@@ -84,4 +84,3 @@ Did you tired from applying same configurations to different apps one-by-one? Th
 - **This module cannot spoof props**, because:
   - It comes from `libc`, not from a shared service. [(source code)](https://github.com/aosp-mirror/platform_bionic/blob/main/libc/system_properties/system_properties.cpp)
   - HMA-OSS cannot hook apps to prevent them for property read attempts due to system framework only hook, and hooking over apps causing detection points because of modified memory space so it is not even an ideal solution.
-- This module's app side is reported to work a few minutes after boot on some of OEM ROMs, but works immediately for most of ROMs. Don't panic when you see it, because the Xposed side works well.
