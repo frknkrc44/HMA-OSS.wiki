@@ -85,3 +85,6 @@ Did you tired from applying same configurations to different apps one-by-one? Th
   - It comes from `libc`, not from a shared service. [(source code)](https://github.com/aosp-mirror/platform_bionic/blob/main/libc/system_properties/system_properties.cpp)
   - HMA-OSS cannot hook apps to prevent them for property read attempts due to system framework only hook, and hooking over apps causing detection points because of modified memory space so it is not even an ideal solution.
 - This module cannot fix FUSE stat, ZWC or Ignorable CodePoint detections; because they are filesystem issues and not about HMA-OSS's scope.
+- This app only needs the Internet connection for:
+  - Check for new updates
+  - Load the translator images
