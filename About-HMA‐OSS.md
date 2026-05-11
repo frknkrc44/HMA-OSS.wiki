@@ -17,6 +17,7 @@ The original Hide My Applist project [has become closed source](https://github.c
   - More visible apps in blacklist mode
   - More invisible apps in whitelist mode
 * Redesigned home screen and some other screens
+* [Filter logs with categories](#filter-logs-categories)
 * [Bulk config wizard](#bulk-config-wizard) (apply a config to more than one apps)
 * Work profile/Private space management support (you still have to install HMA-OSS into the main profile, but HMA-OSS can manage the app configs for other profiles now)
 
@@ -73,6 +74,16 @@ If any app abuses some of unnecessary permission to hunt your root access, here 
 * **EXT_OBB_RW_GID**: GID that gives write access to app-private OBB directories on external storage (used on devices without sdcardfs only).
 * **INET_GID**: GID that corresponds to the INTERNET permission. Must match the value of AID_INET. **(can cause crashes, use carefully)**
 * **SHARED_USER_GID**: Defines the gid shared by all applications running under the same profile. **(blocks all /sdcard access)**
+
+### Filter logs categories
+
+You should remember that the counters only count the number of intercepts.
+
+- Package manager ( :package: )
+- Activity launch ( :rocket: )
+- Settings ( :gear: )
+- Installer spoofing ( market icon )
+- Others ( :grey_question: )
 
 ### Bulk config wizard
 
