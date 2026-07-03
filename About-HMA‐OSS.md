@@ -75,6 +75,8 @@ If any app abuses some of unnecessary permission to hunt your root access, here 
 * **INET_GID**: GID that corresponds to the INTERNET permission. Must match the value of AID_INET. **(can cause crashes, use carefully)**
 * **SHARED_USER_GID**: Defines the gid shared by all applications running under the same profile. **(blocks all /sdcard access)**
 
+**NOTE:** We have better solutions to hide files and folders in FUSE environment today. You can check the [FuseHide](https://github.com/XiaoTong6666/FuseHide) project.
+
 ### Filter logs categories
 
 You should remember that the counters only count the number of intercepts.
