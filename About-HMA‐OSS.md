@@ -21,6 +21,27 @@ The original Hide My Applist project [has become closed source](https://github.c
 * [Bulk config wizard](#bulk-config-wizard) (apply a config to more than one apps)
 * Work profile/Private space management support (you still have to install HMA-OSS into the main profile, but HMA-OSS can manage the app configs for other profiles now)
 
+## Basic configuration example
+
+<pre>
+Manage apps >
+  Select your target app >
+    Toggle "Enable hide" to ON position >
+    Press "Template config" >
+      Press "Using X presets" >
+        Select these:
+        - Detector/checker apps
+        - Root managers/rooted apps
+        - Shizuku/Dhizuku apps
+        - Suspicious apps
+        - LSPosed/Xposed modules
+      Press "Using X settings presets" >
+        Select these:
+        - Accessibility
+        - Developer options
+    Then go back to "Manage apps" (or home) screen of HMA-OSS
+</pre>
+
 ### Activity launch protection
 
 Some of detector apps (eg. Disclosure, Native Detector, ...) using component names and tries to launch activities to find your hidden app list. The "Activity launch protection" simply blocks this access for target apps and tries to keep your app list undetected. This protection is enabled as default, but you can disable it globally or invert the global selection for per-app.
@@ -38,6 +59,7 @@ It is a method to remove the market detection, but this method will not damage y
 
 Did you tired from prepare templates then apply them for apps? There's a solution called as "presets"! This option works like a semi-automatically updated blacklist template. There's a few categories for now:
 
+- Accessibility apps (non-system apps are listed here)
 - Custom ROM apps (LineageOS, EvolutionX, AOSPA,... system apps)
 - Detector apps
 - Rooted apps/root managers (kernel managers, root managers and possibly rooted apps)
