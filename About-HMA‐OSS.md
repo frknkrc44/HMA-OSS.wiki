@@ -123,3 +123,28 @@ Did you tired from applying same configurations to different apps one-by-one? Th
 - This app only needs the Internet connection for:
   - Check for new updates
   - Load the translator images
+
+## Sick mode
+
+This is an addition after so many incompatibility reports to ensure that this module isn't causing any compatibility issues with the others. The listed modules are heavily conflicting, and this module refuses to run if one of them is detected:
+
+- Hide My Applist (HMA)
+- Hide My AppList (HMAL)
+- Privacy Space
+
+You may also see this when the module crashes. You should check the logs and send them if you see "Sick mode" without the "Fix the issue" button. We'll try to find a solution.
+
+## Troubleshooting
+
+**Q:** I cannot add/edit/delete anything or cannot see the target apps after using a one-click hide tool.
+
+**A:** Open a terminal and execute this command:
+```
+su
+chmod system:system -R /data/misc/hide_my_applist*
+```
+then open the app and long press on the status indicator, or just reboot your phone to be sure.
+
+**Q:** Chunqiu detectors showing "App list hiding is active (2)"
+
+**A:** This project will not accept any bug reports containing this specific detection, because it is not in my module's scope. You don't need to worry about this detection; none of the real apps try to detect that deep. You may use some other modules to fix this issue, but it's not guaranteed they'll work or not.
