@@ -19,7 +19,7 @@ The original Hide My Applist project [has become closed source](https://github.c
 * Redesigned home screen and some other screens
 * [Filter logs with categories](#filter-logs-categories)
 * [Bulk config wizard](#bulk-config-wizard) (apply a config to more than one apps)
-* Work profile/Private space management support (you still have to install HMA-OSS into the main profile, but HMA-OSS can manage the app configs for other profiles now)
+* Work profile/Private space management support
 
 ## Basic configuration example
 
