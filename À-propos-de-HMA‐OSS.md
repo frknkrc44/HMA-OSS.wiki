@@ -1,4 +1,4 @@
-_This translation is made by Sib64, all credits goes to them. I only converted their translation from docx to md._
+_This translation is made by [Sib64](mailto:64philou@gmail.com), all credits goes to them. I only converted their translation from docx to md._
 
 ## Pourquoi HMA-OSS?
 
