@@ -91,7 +91,7 @@ Si une application se connecte aux services Play par n’importe quel moyen et q
 
 ### Restriction des autorisations Zygote
 
-Si une application abuse d’une autorisation superflue pour tenter d’accéder à vos droits root, voici la solution ! Elle consiste essentiellement à supprimer certaines autorisations accordées avant le lancement de l’application. Vous trouverez des descriptions des types d’autorisations dans la documentation AOSP:
+Si une application abuse d’une autorisation superflue pour tenter d’accéder à vos droits root, voici la solution! Elle consiste essentiellement à supprimer certaines autorisations accordées avant le lancement de l’application. Vous trouverez des descriptions des types d’autorisations dans la documentation AOSP:
 
 - **SDCARD_RW_GID**: Définit le GID du groupe autorisé à écrire sur le support de stockage interne. (indicateur sdcardfs)
 - **MEDIA_RW_GID**: Définit le GID du groupe autorisé à écrire sur le stockage multimédia interne. (indicateur fuse)
@@ -99,8 +99,8 @@ Si une application abuse d’une autorisation superflue pour tenter d’accéder
 - **EXTERNAL_STORAGE_GID**: GID donnant accès aux volumes USB OTG (peu fiables) sur /mnt/media_rw/`<volume>`
 - **EXT_DATA_RW_GID**: GID donnant accès en écriture aux répertoires de données privés des applications sur le stockage externe (utilisé uniquement sur les appareils sans sdcardfs).
 - **EXT_OBB_RW_GID**: GID donnant accès en écriture aux répertoires OBB privés des applications sur le stockage externe (utilisé uniquement sur les appareils ne disposant pas de sdcardfs).
-- **INET_GID**: GID correspondant à l'autorisation INTERNET. Doit correspondre à la valeur de AID_INET. (peut provoquer des plantages, à utiliser avec précaution)
-- **SHARED_USER_GID**: Définit le GID partagé par toutes les applications s'exécutant sous le même profil. (bloque tout accès à /sdcard)
+- **INET_GID**: GID correspondant à l'autorisation INTERNET. Doit correspondre à la valeur de AID_INET. **(peut provoquer des plantages, à utiliser avec précaution)**
+- **SHARED_USER_GID**: Définit le GID partagé par toutes les applications s'exécutant sous le même profil. **(bloque tout accès à /sdcard)**
 
 **REMARQUE**: il existe aujourd’hui de meilleures solutions pour masquer des fichiers et des dossiers dans un environnement FUSE. Vous pouvez consulter le projet [FuseHide](https://github.com/XiaoTong6666/FuseHide).
 
@@ -116,7 +116,7 @@ N'oubliez pas que les compteurs ne comptabilisent que le nombre d'interceptions.
 
 ### Assistant de configuration groupée
 
-Vous en avez assez d'appliquer les mêmes configurations une par une à différentes applications ? Cette option vise à simplifier ce processus. Il vous suffit de sélectionner les applications, de modifier une configuration, puis d'appuyer sur le bouton «Appliquer» :) Elle s'appliquera à plusieurs applications en même temps!
+Vous en avez assez d'appliquer les mêmes configurations une par une à différentes applications? Cette option vise à simplifier ce processus. Il vous suffit de sélectionner les applications, de modifier une configuration, puis d'appuyer sur le bouton «Appliquer» :) Elle s'appliquera à plusieurs applications en même temps!
 
 ## Remarques supplémentaires
 
@@ -154,4 +154,4 @@ puis ouvrez l'application et appuyez longuement sur l'indicateur d'état, ou red
 
 **Q:** Les détecteurs Chunqiu indiquent «Le masquage de la liste des applications est actif (2)»
 
-**R:** Ce projet n'acceptera aucun rapport de bogue contenant cette détection spécifique, car elle ne relève pas du champ d'application de mon module. Vous n'avez pas à vous inquiéter de cette détection ; aucune des véritables applications n'essaie de détecter cela à un niveau aussi profond. Vous pouvez utiliser d'autres modules pour résoudre ce problème, mais leur fonctionnement n'est pas garanti.
+**R:** Ce projet n'acceptera aucun rapport de bogue contenant cette détection spécifique, car elle ne relève pas du champ d'application de mon module. Vous n'avez pas à vous inquiéter de cette détection; aucune des véritables applications n'essaie de détecter cela à un niveau aussi profond. Vous pouvez utiliser d'autres modules pour résoudre ce problème, mais leur fonctionnement n'est pas garanti.
