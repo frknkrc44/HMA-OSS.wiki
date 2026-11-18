@@ -7,20 +7,20 @@ Le projet original Hide My Applist [est désormais en code fermé](https://githu
 ## Quelles sont les différences entre «Hide My Applist» et «HMA-OSS»?
 
 - Logiciel open source sous licence AGPL-3.0
-- [Protection contre le lancement d’activités](https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#activity-launch-protection) au lieu d’un filtre d’intentions agressif
-- [Usurpation de la source d’installation](https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#installation-source-spoofing) pour les applications utilisateur et système (remplace BetterKnownInstalled)
-- [Préréglages d’application](https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#application-presets)
-- [Préréglages des paramètres](https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#settings-presets)
-- Modèles de paramètres (plus flexibles que ceux proposés par SettingsFirewall ; permettent également de remplacer les préréglages)
-- [Isolation des données d'application sans propriété et isolation complète des données d'application avec option d'exclusion des applications système](https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#propless-isolation)
-- [Ignorer le masquage automatique d’une application par les services Google Play si ce masquage présente un risque](https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#risky-package-protection) (corrige les problèmes de plantage, etc.)
-- Option expérimentale de [restriction des autorisations Zygote](https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#restrict-zygote-permissions)
+- [Protection contre le lancement d’activités](https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#protection-contre-le-lancement-dactivit%C3%A9s) au lieu d’un filtre d’intentions agressif
+- [Usurpation de la source d’installation](https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#usurpation-de-la-source-dinstallation) pour les applications utilisateur et système (remplace BetterKnownInstalled)
+- [Préréglages d’application](https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#pr%C3%A9r%C3%A9glages-de-lapplication)
+- [Préréglages des paramètres](https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#pr%C3%A9r%C3%A9glages-de-param%C3%A8tres)
+- Modèles de paramètres (plus flexibles que ceux proposés par SettingsFirewall; permettent également de remplacer les préréglages)
+- [Isolation des données d'application sans propriété et isolation complète des données d'application avec option d'exclusion des applications système](https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#isolement-sans-support)
+- [Ignorer le masquage automatique d’une application par les services Google Play si ce masquage présente un risque](https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#protection-des-paquets-%C3%A0-risque) (corrige les problèmes de plantage, etc.)
+- Option expérimentale de [restriction des autorisations Zygote](https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#restriction-des-autorisations-zygote)
 - Option supplémentaire de liste d’applications opposées à ajouter: 
   - Plus d’applications visibles en mode liste noire
   - Plus d’applications invisibles en mode liste blanche
 - Refonte de l'écran d'accueil et de certains autres écrans
-- [Filtrage des journaux par catégories](https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#filter-logs-categories)
-- [Assistant de configuration groupée](https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#bulk-config-wizard) (application d’une configuration à plusieurs applications)
+- [Filtrage des journaux par catégories](https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#filtrer-les-cat%C3%A9gories-de-journaux)
+- [Assistant de configuration groupée](https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#assistant-de-configuration-group%C3%A9e) (application d’une configuration à plusieurs applications)
 - Prise en charge de la gestion du profil professionnel et de l'espace privé
 
 ## Exemple de configuration de base
@@ -76,7 +76,7 @@ Vous en avez assez d'installer tout un tas de modules pour masquer certains para
 Les «préréglages de paramètres» sont la solution qu'il vous faut! Il existe pour l'instant plusieurs catégories:
 
 - Accessibilité (masquer tous les paramètres liés à l'accessibilité, masquer les applications d'accessibilité activées)
-- Options pour les développeurs (options pour les développeurs, adb – vous devrez masquer les propriétés manuellement car [HMA-OSS ne peut pas le faire](https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#additional-notes))
+- Options pour les développeurs (options pour les développeurs, adb – vous devrez masquer les propriétés manuellement car [HMA-OSS ne peut pas le faire](https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#remarques-suppl%C3%A9mentaires))
 - Méthode de saisie (configurable via les modèles de paramètres – Gboard par défaut)
 
 ### Isolement sans support
